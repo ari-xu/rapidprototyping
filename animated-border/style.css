@@ -1,0 +1,219 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Animated Gradient Border Wrapper */
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 3px;
+    border-radius: 32px;
+}
+
+/* Rotating Gradient Border Effect */
+.gradient-border {
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    padding: 2px;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #3b82f6,
+        #8b5cf6,
+        #a855f7,
+        #c026d3,
+        #d946ef,
+        #c026d3,
+        #a855f7,
+        #8b5cf6,
+        #3b82f6,
+        #2563eb
+    );
+    background-size: 300% 100%;
+    animation: gradientRotate 4s linear infinite;
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+@keyframes gradientRotate {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* Input Container */
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border-radius: 30px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Icon Buttons */
+.icon-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.icon-button:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.icon-button:active {
+    transform: scale(0.95);
+}
+
+/* AI Input */
+.ai-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #111827;
+    background: transparent;
+    padding: 8px 12px;
+}
+
+.ai-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Send Button */
+.send-button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.send-button:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.send-button:active {
+    transform: scale(0.95);
+}
+
+/* Disclaimer */
+.disclaimer {
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* Focus State */
+.input-wrapper:focus-within .gradient-border {
+    animation-duration: 2s;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .input-container {
+        padding: 12px 16px;
+    }
+    
+    .icon-button,
+    .send-button {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .ai-input {
+        font-size: 15px;
+    }
+    
+    .disclaimer {
+        font-size: 13px;
+    }
+}
+
+/* Alternative: Conic Gradient Animation (uncomment to use this instead) */
+/*
+.gradient-border {
+    position: absolute;
+    inset: -2px;
+    border-radius: 32px;
+    background: conic-gradient(
+        from 0deg,
+        #2563eb,
+        #3b82f6,
+        #8b5cf6,
+        #a855f7,
+        #c026d3,
+        #d946ef,
+        #c026d3,
+        #a855f7,
+        #8b5cf6,
+        #3b82f6,
+        #2563eb
+    );
+    animation: conicRotate 3s linear infinite;
+    z-index: -1;
+}
+
+@keyframes conicRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.input-container {
+    z-index: 1;
+}
+*/
